@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Survival Fitness Game</title>
+    <link rel="stylesheet" href="survival_styles.css">
+</head>
+<body>
+    <div class="survival-container">
+        <header class="survival-header">
+            <h1>🏕️ Survival Fitness Challenge 🌲</h1>
+            <div class="survival-stats">
+                <div class="stat-group">
+                    <div class="stat-item">
+                        <span class="stat-label">Day:</span>
+                        <span id="current-day" class="stat-value">1</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Season:</span>
+                        <span id="current-season" class="stat-value">Spring</span>
+                    </div>
+                </div>
+                <div class="stat-group">
+                    <div class="stat-item health">
+                        <span class="stat-label">Health:</span>
+                        <div class="health-bar">
+                            <div class="health-fill" id="health-fill"></div>
+                        </div>
+                        <span id="health-value" class="stat-value">100/100</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="game-layout">
+            <!-- Weather Panel -->
+            <section class="weather-panel">
+                <h2>🌤️ Weather Conditions</h2>
+                <div class="weather-display">
+                    <div class="weather-icon" id="weather-icon">☀️</div>
+                    <div class="weather-info">
+                        <h3 id="weather-name">Sunny</h3>
+                        <p id="weather-description">Perfect conditions for outdoor activities</p>
+                        <div class="weather-requirements" id="weather-requirements">
+                            <!-- Requirements will be populated by JS -->
+                        </div>
+                    </div>
+                </div>
+                <div class="forecast">
+                    <h4>Upcoming Weather:</h4>
+                    <div class="forecast-items" id="forecast-items">
+                        <!-- Forecast will be populated by JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Workout Activities -->
+            <section class="activities-panel">
+                <h2>💪 Survival Training</h2>
+                <div class="activities-grid">
+                    <div class="activity-card" data-activity="foraging">
+                        <div class="activity-icon">🍃</div>
+                        <h3>Foraging Training</h3>
+                        <p>Builds endurance for food gathering</p>
+                        <div class="resource-rewards">
+                            <span>🍯 Food +3-5</span>
+                            <span>🌿 Medicine +1-2</span>
+                        </div>
+                        <button class="activity-btn" data-workout="foraging">Train (30 min)</button>
+                    </div>
+
+                    <div class="activity-card" data-activity="shelter">
+                        <div class="activity-icon">🏠</div>
+                        <h3>Shelter Building</h3>
+                        <p>Strength training for construction</p>
+                        <div class="resource-rewards">
+                            <span>🪵 Wood +2-4</span>
+                            <span>🪨 Stone +1-3</span>
+                        </div>
+                        <button class="activity-btn" data-workout="shelter">Train (45 min)</button>
+                    </div>
+
+                    <div class="activity-card" data-activity="hunting">
+                        <div class="activity-icon">🏹</div>
+                        <h3>Hunting Practice</h3>
+                        <p>Agility and focus training</p>
+                        <div class="resource-rewards">
+                            <span>🥩 Protein +4-6</span>
+                            <span>🧵 Rope +1-2</span>
+                        </div>
+                        <button class="activity-btn" data-workout="hunting">Train (60 min)</button>
+                    </div>
+
+                    <div class="activity-card" data-activity="exploration">
+                        <div class="activity-icon">🗺️</div>
+                        <h3>Territory Exploration</h3>
+                        <p>Cardio and navigation skills</p>
+                        <div class="resource-rewards">
+                            <span>⚒️ Tools +1-3</span>
+                            <span>💎 Rare Items +0-1</span>
+                        </div>
+                        <button class="activity-btn" data-workout="exploration">Train (90 min)</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Inventory Management -->
+            <section class="inventory-panel">
+                <h2>🎒 Survival Inventory</h2>
+                <div class="inventory-grid">
+                    <div class="inventory-category food">
+                        <h3>🍯 Food & Water</h3>
+                        <div class="resource-items">
+                            <div class="resource-item">
+                                <span class="resource-icon">🍯</span>
+                                <span class="resource-name">Food</span>
+                                <span class="resource-count" id="food-count">0</span>
+                            </div>
+                            <div class="resource-item">
+                                <span class="resource-icon">🥩</span>
+                                <span class="resource-name">Protein</span>
+                                <span class="resource-count" id="protein-count">0</span>
+                            </div>
+                            <div class="resource-item">
+                                <span class="resource-icon">🌿</span>
+                                <span class="resource-name">Medicine</span>
+                                <span class="resource-count" id="medicine-count">0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="inventory-category shelter">
+                        <h3>🏠 Shelter Materials</h3>
+                        <div class="resource-items">
+                            <div class="resource-item">
+                                <span class="resource-icon">🪵</span>
+                                <span class="resource-name">Wood</span>
+                                <span class="resource-count" id="wood-count">0</span>
+                            </div>
+                            <div class="resource-item">
+                                <span class="resource-icon">🪨</span>
+                                <span class="resource-name">Stone</span>
+                                <span class="resource-count" id="stone-count">0</span>
+                            </div>
+                            <div class="resource-item">
+                                <span class="resource-icon">🧵</span>
+                                <span class="resource-name">Rope</span>
+                                <span class="resource-count" id="rope-count">0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="inventory-category tools">
+                        <h3>⚒️ Tools & Equipment</h3>
+                        <div class="resource-items">
+                            <div class="resource-item">
+                                <span class="resource-icon">⚒️</span>
+                                <span class="resource-name">Tools</span>
+                                <span class="resource-count" id="tools-count">0</span>
+                            </div>
+                            <div class="resource-item">
+                                <span class="resource-icon">💎</span>
+                                <span class="resource-name">Rare Items</span>
+                                <span class="resource-count" id="rare-count">0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="survival-actions">
+                    <h3>🛡️ Survival Actions</h3>
+                    <div class="action-buttons">
+                        <button class="survival-btn" id="craft-shelter">🏠 Craft Shelter (5 Wood, 3 Stone)</button>
+                        <button class="survival-btn" id="prepare-food">🍯 Prepare Food (3 Food, 2 Protein)</button>
+                        <button class="survival-btn" id="craft-tools">⚒️ Craft Tools (2 Wood, 1 Stone, 1 Rope)</button>
+                        <button class="survival-btn" id="heal-self">🌿 Use Medicine (2 Medicine)</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Seasonal Challenges -->
+            <section class="challenges-panel">
+                <h2>🎯 Seasonal Challenges</h2>
+                <div class="challenge-display">
+                    <div class="active-challenge" id="active-challenge">
+                        <h3 id="challenge-title">Spring Preparation</h3>
+                        <p id="challenge-description">Gather basic resources to establish your survival base</p>
+                        <div class="challenge-requirements" id="challenge-requirements">
+                            <!-- Requirements will be populated by JS -->
+                        </div>
+                        <div class="challenge-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="challenge-progress"></div>
+                            </div>
+                            <span id="challenge-status">In Progress</span>
+                        </div>
+                        <div class="challenge-reward">
+                            <span>Reward: </span>
+                            <span id="challenge-reward">+20 Health, +5 Rare Items</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Survival Log -->
+            <section class="log-panel">
+                <h2>📜 Survival Log</h2>
+                <div class="log-container" id="survival-log">
+                    <div class="log-entry">
+                        <span class="log-time">Day 1</span>
+                        <span class="log-message">Started survival journey in the wilderness...</span>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Time Controls -->
+        <div class="time-controls">
+            <button id="rest-day" class="time-btn">🌙 Rest (Advance Day)</button>
+            <button id="emergency-prep" class="emergency-btn">⚠️ Emergency Prep</button>
+        </div>
+    </div>
+
+    <script src="survival_script.js"></script>
+</body>
+</html>

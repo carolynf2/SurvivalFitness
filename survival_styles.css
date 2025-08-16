@@ -1,0 +1,585 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #2c5530 0%, #3d6b3f 50%, #4a7c59 100%);
+    min-height: 100vh;
+    color: #333;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Animated background effects */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="25" cy="25" r="2" fill="rgba(255,255,255,0.1)"/><circle cx="75" cy="75" r="1.5" fill="rgba(255,255,255,0.08)"/><circle cx="50" cy="10" r="1" fill="rgba(255,255,255,0.06)"/></svg>');
+    animation: float 20s infinite linear;
+    pointer-events: none;
+    z-index: -1;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh) rotate(0deg); }
+    100% { transform: translateY(-100vh) rotate(360deg); }
+}
+
+.survival-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Header Styles */
+.survival-header {
+    background: rgba(139, 69, 19, 0.9);
+    border-radius: 20px;
+    padding: 25px;
+    margin-bottom: 25px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(160, 82, 45, 0.5);
+}
+
+.survival-header h1 {
+    text-align: center;
+    font-size: 2.8em;
+    margin-bottom: 20px;
+    color: #f4e4bc;
+    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.5);
+    letter-spacing: 2px;
+}
+
+.survival-stats {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.stat-group {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.stat-item {
+    background: rgba(160, 82, 45, 0.8);
+    color: #f4e4bc;
+    padding: 12px 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(139, 69, 19, 0.7);
+}
+
+.stat-item.health {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 200px;
+}
+
+.health-bar {
+    flex: 1;
+    height: 20px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 10px;
+    overflow: hidden;
+    border: 2px solid #8b4513;
+}
+
+.health-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #dc2626 0%, #ef4444 50%, #22c55e 100%);
+    transition: width 0.5s ease, background 0.5s ease;
+    border-radius: 8px;
+}
+
+.stat-label {
+    font-weight: bold;
+    margin-right: 5px;
+}
+
+.stat-value {
+    font-weight: bold;
+    font-size: 1.1em;
+}
+
+/* Game Layout */
+.game-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto auto;
+    gap: 25px;
+}
+
+.weather-panel {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+.activities-panel {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.inventory-panel {
+    grid-column: 1;
+    grid-row: 2;
+}
+
+.challenges-panel {
+    grid-column: 2;
+    grid-row: 2;
+}
+
+.log-panel {
+    grid-column: 1 / -1;
+    grid-row: 3;
+}
+
+/* Panel Styles */
+section {
+    background: rgba(139, 69, 19, 0.85);
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(160, 82, 45, 0.5);
+    color: #f4e4bc;
+}
+
+section h2 {
+    font-size: 1.8em;
+    margin-bottom: 20px;
+    color: #f4e4bc;
+    border-bottom: 3px solid #a0522d;
+    padding-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* Weather Panel */
+.weather-display {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 20px;
+    background: rgba(160, 82, 45, 0.3);
+    padding: 20px;
+    border-radius: 15px;
+    border: 1px solid rgba(139, 69, 19, 0.5);
+}
+
+.weather-icon {
+    font-size: 4em;
+    animation: weatherFloat 3s ease-in-out infinite;
+}
+
+@keyframes weatherFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.weather-info h3 {
+    font-size: 1.5em;
+    margin-bottom: 8px;
+    color: #f4e4bc;
+}
+
+.weather-requirements {
+    margin-top: 10px;
+}
+
+.requirement-item {
+    background: rgba(220, 38, 38, 0.8);
+    color: white;
+    padding: 5px 10px;
+    border-radius: 8px;
+    margin: 5px 0;
+    font-weight: bold;
+}
+
+.forecast {
+    background: rgba(160, 82, 45, 0.2);
+    padding: 15px;
+    border-radius: 10px;
+}
+
+.forecast-items {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.forecast-item {
+    background: rgba(139, 69, 19, 0.6);
+    padding: 10px;
+    border-radius: 8px;
+    text-align: center;
+    flex: 1;
+}
+
+/* Activities Panel */
+.activities-grid {
+    display: grid;
+    gap: 15px;
+}
+
+.activity-card {
+    background: linear-gradient(135deg, rgba(34, 197, 94, 0.8) 0%, rgba(22, 163, 74, 0.8) 100%);
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 2px solid rgba(34, 197, 94, 0.5);
+}
+
+.activity-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(34, 197, 94, 0.3);
+}
+
+.activity-icon {
+    font-size: 3em;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.activity-card h3 {
+    font-size: 1.3em;
+    margin-bottom: 8px;
+    color: white;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.activity-card p {
+    margin-bottom: 12px;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.resource-rewards {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-bottom: 15px;
+    font-size: 0.9em;
+}
+
+.resource-rewards span {
+    background: rgba(0, 0, 0, 0.3);
+    padding: 4px 8px;
+    border-radius: 6px;
+    color: white;
+}
+
+.activity-btn {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    border: 2px solid white;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 100%;
+}
+
+.activity-btn:hover {
+    background: white;
+    color: #22c55e;
+    transform: translateY(-2px);
+}
+
+.activity-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Inventory Panel */
+.inventory-grid {
+    display: grid;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.inventory-category {
+    background: rgba(160, 82, 45, 0.3);
+    padding: 20px;
+    border-radius: 15px;
+    border: 2px solid rgba(139, 69, 19, 0.5);
+}
+
+.inventory-category h3 {
+    margin-bottom: 15px;
+    color: #f4e4bc;
+    font-size: 1.2em;
+}
+
+.resource-items {
+    display: grid;
+    gap: 10px;
+}
+
+.resource-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(139, 69, 19, 0.4);
+    padding: 10px 15px;
+    border-radius: 10px;
+    border: 1px solid rgba(160, 82, 45, 0.3);
+}
+
+.resource-icon {
+    font-size: 1.5em;
+}
+
+.resource-name {
+    flex: 1;
+    font-weight: bold;
+}
+
+.resource-count {
+    background: rgba(34, 197, 94, 0.8);
+    color: white;
+    padding: 4px 12px;
+    border-radius: 8px;
+    font-weight: bold;
+    min-width: 40px;
+    text-align: center;
+}
+
+.survival-actions {
+    background: rgba(160, 82, 45, 0.3);
+    padding: 20px;
+    border-radius: 15px;
+    border: 2px solid rgba(139, 69, 19, 0.5);
+}
+
+.action-buttons {
+    display: grid;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.survival-btn {
+    background: linear-gradient(135deg, #dc2626 0%, #ef4444 100%);
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 2px solid rgba(220, 38, 38, 0.5);
+}
+
+.survival-btn:hover {
+    background: linear-gradient(135deg, #ef4444 0%, #f87171 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(220, 38, 38, 0.4);
+}
+
+.survival-btn:disabled {
+    background: #6b7280;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* Challenges Panel */
+.active-challenge {
+    background: rgba(160, 82, 45, 0.3);
+    padding: 20px;
+    border-radius: 15px;
+    border: 2px solid rgba(139, 69, 19, 0.5);
+}
+
+.active-challenge h3 {
+    color: #f4e4bc;
+    margin-bottom: 10px;
+    font-size: 1.3em;
+}
+
+.challenge-requirements {
+    margin: 15px 0;
+}
+
+.requirement-item {
+    background: rgba(220, 38, 38, 0.8);
+    color: white;
+    padding: 5px 12px;
+    border-radius: 8px;
+    margin: 5px 0;
+    font-weight: bold;
+    display: inline-block;
+}
+
+.challenge-progress {
+    margin: 15px 0;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 20px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 10px;
+    border: 2px solid #8b4513;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #dc2626 0%, #22c55e 100%);
+    transition: width 0.5s ease;
+    border-radius: 8px;
+}
+
+.challenge-reward {
+    background: rgba(34, 197, 94, 0.8);
+    color: white;
+    padding: 10px 15px;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+/* Log Panel */
+.log-container {
+    background: rgba(160, 82, 45, 0.3);
+    padding: 20px;
+    border-radius: 15px;
+    max-height: 200px;
+    overflow-y: auto;
+    border: 2px solid rgba(139, 69, 19, 0.5);
+}
+
+.log-entry {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 10px;
+    padding: 8px 12px;
+    background: rgba(139, 69, 19, 0.4);
+    border-radius: 8px;
+    border-left: 4px solid #22c55e;
+}
+
+.log-time {
+    font-weight: bold;
+    color: #fbbf24;
+    min-width: 60px;
+}
+
+.log-message {
+    color: #f4e4bc;
+}
+
+/* Time Controls */
+.time-controls {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    display: flex;
+    gap: 15px;
+    z-index: 1000;
+}
+
+.time-btn, .emergency-btn {
+    background: linear-gradient(135deg, #8b4513 0%, #a0522d 100%);
+    color: #f4e4bc;
+    border: none;
+    padding: 15px 20px;
+    border-radius: 15px;
+    font-size: 1em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+    border: 2px solid rgba(160, 82, 45, 0.5);
+}
+
+.emergency-btn {
+    background: linear-gradient(135deg, #dc2626 0%, #ef4444 100%);
+    animation: emergencyPulse 2s infinite;
+}
+
+@keyframes emergencyPulse {
+    0%, 100% { box-shadow: 0 5px 20px rgba(220, 38, 38, 0.3); }
+    50% { box-shadow: 0 5px 30px rgba(220, 38, 38, 0.6); }
+}
+
+.time-btn:hover, .emergency-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(139, 69, 19, 0.4);
+}
+
+/* Weather Effects */
+.weather-rain::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><line x1="10" y1="0" x2="8" y2="20" stroke="rgba(70,130,180,0.6)" stroke-width="1"/><line x1="30" y1="0" x2="28" y2="20" stroke="rgba(70,130,180,0.6)" stroke-width="1"/><line x1="50" y1="0" x2="48" y2="20" stroke="rgba(70,130,180,0.6)" stroke-width="1"/><line x1="70" y1="0" x2="68" y2="20" stroke="rgba(70,130,180,0.6)" stroke-width="1"/><line x1="90" y1="0" x2="88" y2="20" stroke="rgba(70,130,180,0.6)" stroke-width="1"/></svg>');
+    animation: rain 1s infinite linear;
+    pointer-events: none;
+    z-index: 1;
+}
+
+@keyframes rain {
+    0% { transform: translateY(-100vh); }
+    100% { transform: translateY(100vh); }
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .game-layout {
+        grid-template-columns: 1fr;
+    }
+    
+    .weather-panel, .activities-panel, .inventory-panel, .challenges-panel, .log-panel {
+        grid-column: 1;
+    }
+}
+
+@media (max-width: 768px) {
+    .survival-stats {
+        flex-direction: column;
+    }
+    
+    .stat-group {
+        flex-direction: column;
+        width: 100%;
+    }
+    
+    .stat-item.health {
+        min-width: auto;
+        width: 100%;
+    }
+    
+    .weather-display {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .forecast-items {
+        flex-direction: column;
+    }
+    
+    .time-controls {
+        position: static;
+        margin-top: 20px;
+        justify-content: center;
+    }
+}
